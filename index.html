@@ -107,7 +107,6 @@
     .review-topic-title { color: #555555; font-size: 0.9rem; text-align: right; font-weight: bold; }
     .review-card-img { width: 100%; height: 180px; object-fit: cover; }
 
-    /* Admin Delete Button on Cards */
     .admin-delete-card-btn {
       position: absolute; bottom: 10px; right: 10px; background: rgba(220, 38, 38, 0.92); color: #ffffff;
       border: none; padding: 5px 11px; border-radius: 6px; font-size: 0.78rem; font-weight: bold; cursor: pointer; z-index: 5;
@@ -128,28 +127,111 @@
     .portal-title { font-size: 1.12rem; color: #1e293b; font-weight: bold; }
     .close-btn { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 5px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; }
 
-    /* Admin Moderation Items */
-    .admin-sub-section { margin-bottom: 22px; }
+    /* Admin Panel Sections */
+    .admin-sub-section { margin-bottom: 26px; }
     .admin-sub-section:last-child { margin-bottom: 0; }
     .admin-sub-title { font-size: 1rem; font-weight: bold; color: #92400e; margin-bottom: 10px; }
-    .admin-sub-title.approved-sub-title { color: #166534; }
-    .pending-list { display: flex; flex-direction: column; gap: 10px; }
-    .pending-item {
-      background: #ffffff; border: 1px solid #fde68a; border-radius: 10px; padding: 12px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap;
+    .code-gen-bar {
+      background: #ffffff; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
     }
-    .pending-item.approved-student-item {
-      border-color: #bbf7d0;
+    .code-gen-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .year-select-sm {
+      padding: 8px 10px; border: 1.5px solid #d97706; border-radius: 8px; font-size: 0.92rem;
+      font-weight: bold; color: #1e293b; background: #ffffff;
     }
-    .pending-info { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 220px; }
-    .pending-meta h4 { font-size: 0.96rem; color: #1e293b; }
-    .pending-meta p { font-size: 0.84rem; color: #64748b; }
-    .pending-actions { display: flex; gap: 8px; }
-    .btn-approve {
-      background: #16a34a; color: #ffffff; border: none; padding: 7px 14px; border-radius: 6px;
+    .num-input {
+      padding: 8px 10px; border: 1.5px solid #d97706; border-radius: 8px; font-size: 0.95rem;
+      font-weight: bold; width: 80px; text-align: center;
+    }
+    .btn-gen-code {
+      background: #d97706; color: #ffffff; border: none; padding: 8px 16px; border-radius: 8px;
+      font-size: 0.88rem; font-weight: bold; cursor: pointer;
+    }
+    .btn-gen-code:hover { background: #b45309; }
+    .btn-copy-unused {
+      background: #0284c7; color: #ffffff; border: none; padding: 8px 14px; border-radius: 8px;
       font-size: 0.85rem; font-weight: bold; cursor: pointer;
     }
-    .btn-approve:hover { background: #15803d; }
+    .btn-copy-unused:hover { background: #0369a1; }
+
+    .codes-filter-bar {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .filter-pill, .student-filter-pill {
+      padding: 4px 12px; border-radius: 16px; border: 1px solid #cbd5e1; background: #ffffff;
+      font-size: 0.82rem; font-weight: bold; color: #475569; cursor: pointer;
+    }
+    .filter-pill.active {
+      background: #d97706; color: #ffffff; border-color: #d97706;
+    }
+    .student-filter-pill.active {
+      background: #16a34a; color: #ffffff; border-color: #16a34a;
+    }
+
+    /* Bulk Selection Toolbar */
+    .bulk-action-bar {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .select-all-label {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem;
+      font-weight: bold; color: #1e293b; cursor: pointer; user-select: none;
+    }
+    .bulk-checkbox {
+      width: 17px; height: 17px; accent-color: #dc2626; cursor: pointer; flex-shrink: 0;
+    }
+    .bulk-btn-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-bulk-delete {
+      background: #dc2626; color: #ffffff; border: none; padding: 6px 13px; border-radius: 6px;
+      font-size: 0.83rem; font-weight: bold; cursor: pointer; transition: opacity 0.2s ease;
+    }
+    .btn-bulk-delete:hover:not(:disabled) { background: #b91c1c; }
+    .btn-bulk-delete:disabled {
+      background: #cbd5e1; color: #64748b; cursor: not-allowed;
+    }
+    .btn-delete-used {
+      background: #475569; color: #ffffff; border: none; padding: 6px 12px; border-radius: 6px;
+      font-size: 0.82rem; font-weight: bold; cursor: pointer;
+    }
+    .btn-delete-used:hover { background: #334155; }
+
+    .codes-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 8px;
+      max-height: 290px; overflow-y: auto; padding: 4px;
+    }
+    .code-chip {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 11px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.85rem;
+    }
+    .code-chip.unused { border-left: 4px solid #16a34a; }
+    .code-chip.used { border-left: 4px solid #0284c7; background: #f8fafc; }
+    .code-chip.selected-card { background: #fef2f2; border-color: #fca5a5; }
+    .code-chip-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .code-year-tag {
+      display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.72rem;
+      font-weight: bold; padding: 1px 6px; border-radius: 4px; margin-bottom: 2px;
+    }
+    .code-mono { font-family: monospace; font-size: 0.96rem; font-weight: bold; letter-spacing: 0.06em; color: #0f172a; }
+    .code-status-tag { font-size: 0.76rem; font-weight: bold; }
+    .code-status-tag.unused { color: #16a34a; }
+    .code-status-tag.used { color: #0369a1; }
+    .code-user-email { font-size: 0.7rem; color: #64748b; word-break: break-all; }
+    .btn-del-code {
+      background: none; border: none; color: #dc2626; font-weight: bold; cursor: pointer; font-size: 0.9rem; padding: 2px 6px; flex-shrink: 0;
+    }
+    .btn-del-code:hover { background: #fee2e2; border-radius: 4px; }
+
+    .pending-list { display: flex; flex-direction: column; gap: 10px; max-height: 300px; overflow-y: auto; }
+    .pending-item {
+      background: #ffffff; border: 1px solid #bbf7d0; border-radius: 10px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap;
+    }
+    .pending-item.selected-card { background: #fef2f2; border-color: #fca5a5; }
+    .pending-info { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 220px; }
+    .pending-meta h4 { font-size: 0.96rem; color: #1e293b; }
+    .pending-meta p { font-size: 0.84rem; color: #64748b; }
     .btn-reject {
       background: #dc2626; color: #ffffff; border: none; padding: 7px 14px; border-radius: 6px;
       font-size: 0.85rem; font-weight: bold; cursor: pointer;
@@ -161,6 +243,9 @@
     .form-group.full-width { grid-column: span 2; }
     .form-group label { font-size: 0.9rem; font-weight: bold; color: #334155; }
     .form-control { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; font-family: inherit; }
+    .code-field-input {
+      font-family: monospace; font-size: 1.05rem; font-weight: bold; letter-spacing: 0.12em; text-transform: uppercase;
+    }
 
     .avatar-selector-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .avatar-options { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -180,32 +265,37 @@
     .primary-btn {
       background: #0077b6; color: #ffffff; border: none; padding: 11px 28px;
       border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer;
-      transition: all 0.25s ease;
     }
     .primary-btn.admin-submit-btn { background: #1e293b; }
     .primary-btn.admin-submit-btn:hover { background: #0f172a; }
     .primary-btn:disabled { background: #94a3b8; cursor: not-allowed; }
 
-    .proceed-login-btn {
-      width: 100%; padding: 12px; border: none; border-radius: 8px;
-      font-size: 1rem; font-weight: bold; margin-top: 12px; transition: all 0.3s ease;
+    .forgot-link-row {
+      margin-top: 8px;
+      text-align: right;
     }
-    .proceed-login-btn:disabled {
-      background: #cbd5e1; color: #64748b; opacity: 0.55; cursor: not-allowed; box-shadow: none;
+    .forgot-password-link {
+      background: none;
+      border: none;
+      color: #0077b6;
+      font-size: 0.85rem;
+      font-weight: bold;
+      text-decoration: underline;
+      cursor: pointer;
     }
-    .proceed-login-btn:not(:disabled) {
-      background: #16a34a; color: #ffffff; opacity: 1; cursor: pointer;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+    .forgot-password-link:hover {
+      color: #023e8a;
     }
-    .proceed-login-btn:not(:disabled):hover { background: #15803d; }
-
-    .approval-status-box {
-      display: none; margin-top: 14px; padding: 12px 14px; border-radius: 8px;
-      font-size: 0.9rem; font-weight: bold; text-align: center; line-height: 1.5;
+    .back-login-btn {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
     }
-    .approval-status-box.waiting { background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e; }
-    .approval-status-box.approved { background: #dcfce7; border: 1.5px solid #16a34a; color: #166534; }
-    .approval-status-box.rejected { background: #fee2e2; border: 1.5px solid #dc2626; color: #991b1b; }
 
     .error-msg {
       color: #dc2626; background: #fef2f2; border: 1px solid #fecaca; padding: 8px 12px;
@@ -340,21 +430,77 @@
         <button type="button" id="openFormBtn" class="btn-open-form">✍️ 感想を投稿する</button>
       </div>
 
-      <!-- ADMIN MANAGEMENT PANEL (Approve Pending Students + Delete Approved Students) -->
+      <!-- ADMIN PANEL: Year-Specific 8-Digit Code Generator + Code Owner Display + Bulk Delete -->
       <div id="adminApprovalPanel" class="portal-box admin-panel-box">
         <div class="portal-header">
-          <span class="portal-title">🛡️ 管理者パネル（学生アカウント管理）</span>
+          <span class="portal-title">🛡️ 管理者パネル（年度別8桁コード発行・使用者確認・削除管理）</span>
         </div>
 
-        <!-- Section 1: Pending Student Registrations -->
+        <!-- Section 1: Generate, View Owner Name, Filter, Select All & Delete 8-Digit Invite Codes -->
         <div class="admin-sub-section">
-          <h4 class="admin-sub-title">⏳ ① 承認待ち学生（<span id="pendingStudentCount">0</span>名）</h4>
-          <div id="pendingStudentsContainer" class="pending-list"></div>
+          <h4 class="admin-sub-title">🎟️ ① 年度別8桁コード管理（誰がどのコードを使用したか表示・一括削除対応）</h4>
+          <div class="code-gen-bar">
+            <div class="code-gen-controls">
+              <label for="codeTargetYearSelect" style="font-size:0.88rem; font-weight:bold;">対象年度：</label>
+              <select id="codeTargetYearSelect" class="year-select-sm">
+                <option value="2027">2027年度</option>
+                <option value="2028">2028年度</option>
+                <option value="2029">2029年度</option>
+              </select>
+              <label for="codeCountInput" style="font-size:0.88rem; font-weight:bold;">人数分：</label>
+              <input type="number" id="codeCountInput" class="num-input" value="20" min="1" max="100">
+              <button type="button" id="generateCodesBtn" class="btn-gen-code">＋ 一括生成</button>
+            </div>
+            <button type="button" id="copyUnusedCodesBtn" class="btn-copy-unused">📋 表示中の未使用コードをコピー</button>
+          </div>
+
+          <div class="codes-filter-bar" id="codeFilterBar">
+            <span style="font-size:0.84rem; font-weight:bold; color:#475569;">年度フィルター：</span>
+            <button type="button" class="filter-pill active" data-filter-year="ALL">すべて</button>
+            <button type="button" class="filter-pill" data-filter-year="2027">2027年度</button>
+            <button type="button" class="filter-pill" data-filter-year="2028">2028年度</button>
+            <button type="button" class="filter-pill" data-filter-year="2029">2029年度</button>
+          </div>
+
+          <!-- Bulk Select All & Delete Toolbar for Codes -->
+          <div class="bulk-action-bar">
+            <label class="select-all-label">
+              <input type="checkbox" id="selectAllCodesCheckbox" class="bulk-checkbox">
+              <span>すべて選択 (<span id="selectedCodesCount">0</span>件選択中)</span>
+            </label>
+            <div class="bulk-btn-group">
+              <button type="button" id="deleteSelectedCodesBtn" class="btn-bulk-delete" disabled>🗑️ 選択したコードを削除</button>
+              <button type="button" id="deleteUsedCodesBtn" class="btn-delete-used">🧹 使用済みコードを全削除</button>
+            </div>
+          </div>
+
+          <p id="codeToastMsg" class="success-toast" style="margin-bottom: 10px;"></p>
+          <div id="inviteCodesGrid" class="codes-grid"></div>
         </div>
 
-        <!-- Section 2: Approved Students List (Admin can Delete any student) -->
+        <!-- Section 2: Registered Students List -->
         <div class="admin-sub-section">
-          <h4 class="admin-sub-title approved-sub-title">✅ ② 承認済み学生一覧（<span id="approvedStudentCount">0</span>名）</h4>
+          <h4 class="admin-sub-title" style="color: #166534;">🎓 ② 登録済み学生一覧（卒業生・退学者の一括/個別削除：<span id="approvedStudentCount">0</span>名）</h4>
+
+          <div class="codes-filter-bar" id="studentFilterBar">
+            <span style="font-size:0.84rem; font-weight:bold; color:#475569;">年度フィルター：</span>
+            <button type="button" class="student-filter-pill active" data-student-year="ALL">すべて</button>
+            <button type="button" class="student-filter-pill" data-student-year="2027">2027年度</button>
+            <button type="button" class="student-filter-pill" data-student-year="2028">2028年度</button>
+            <button type="button" class="student-filter-pill" data-student-year="2029">2029年度</button>
+          </div>
+
+          <!-- Bulk Select All & Delete Toolbar for Students -->
+          <div class="bulk-action-bar">
+            <label class="select-all-label">
+              <input type="checkbox" id="selectAllStudentsCheckbox" class="bulk-checkbox">
+              <span>すべて選択 (<span id="selectedStudentsCount">0</span>名選択中)</span>
+            </label>
+            <div class="bulk-btn-group">
+              <button type="button" id="deleteSelectedStudentsBtn" class="btn-bulk-delete" disabled>🗑️ 選択した学生を削除（コードも削除）</button>
+            </div>
+          </div>
+
           <div id="approvedStudentsContainer" class="pending-list"></div>
         </div>
       </div>
@@ -362,7 +508,7 @@
       <!-- REVIEW SUBMISSION BOX -->
       <div id="reviewPortalBox" class="portal-box">
         <div class="portal-header">
-          <span class="portal-title">✍️ 研修旅行の感想を投稿（自動公開）</span>
+          <span class="portal-title">✍️ 研修旅行の感想を投稿</span>
           <button type="button" id="closeFormBtn" class="close-btn">閉じる</button>
         </div>
         <form id="reviewSubmitForm">
@@ -373,7 +519,7 @@
                 <option value="2024">2024年</option>
                 <option value="2025">2025年</option>
                 <option value="2026">2026年</option>
-                <option value="2027" selected>2027年</option>
+                <option value="2027">2027年</option>
                 <option value="2028">2028年</option>
               </select>
             </div>
@@ -425,7 +571,7 @@
 
   </div>
 
-  <!-- MODAL 1: Student Login & Registration Modal -->
+  <!-- MODAL 1: Student Login, Password Recovery & 2-Step Registration Modal -->
   <div id="studentAuthModal" class="modal" onclick="closeStudentModal()">
     <div class="modal-content login-modal-content" onclick="event.stopPropagation()">
       <span class="modal-close" onclick="closeStudentModal()">&times;</span>
@@ -435,52 +581,100 @@
         <button type="button" id="tabRegisterBtn" class="auth-tab">学生新規登録</button>
       </div>
 
-      <!-- Tab 1: Student Login Form -->
-      <form id="studentLoginForm">
-        <div class="form-group" style="margin-bottom: 14px;">
-          <label for="studentEmailInput">メールアドレス (Email)</label>
-          <input type="email" id="studentEmailInput" class="form-control" placeholder="メールアドレスを入力" required>
-        </div>
-        <div class="form-group" style="margin-bottom: 10px;">
-          <label for="studentPasswordInput">パスワード (Password)</label>
-          <input type="password" id="studentPasswordInput" class="form-control" placeholder="パスワードを入力" required>
-        </div>
-        <p id="studentLoginError" class="error-msg">※メールアドレスまたはパスワードが正しくありません。</p>
-        <div style="margin-top: 18px; text-align: right;">
-          <button type="submit" id="studentLoginSubmitBtn" class="primary-btn">ログイン</button>
-        </div>
-      </form>
+      <!-- Tab 1: Returning Student Login + Password Recovery -->
+      <div id="loginSection">
+        <form id="studentLoginForm">
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label for="studentEmailInput">メールアドレス (Email)</label>
+            <input type="email" id="studentEmailInput" class="form-control" placeholder="メールアドレスを入力" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 6px;">
+            <label for="studentPasswordInput">パスワード (Password)</label>
+            <input type="password" id="studentPasswordInput" class="form-control" placeholder="設定したパスワードを入力" required>
+          </div>
+          <div class="forgot-link-row">
+            <button type="button" id="showForgotPasswordBtn" class="forgot-password-link">🔑 パスワードを忘れた場合</button>
+          </div>
+          <p id="studentLoginError" class="error-msg">※メールアドレスまたはパスワードが正しくありません。</p>
+          <div style="margin-top: 16px; text-align: right;">
+            <button type="submit" id="studentLoginSubmitBtn" class="primary-btn">ログイン</button>
+          </div>
+        </form>
 
-      <!-- Tab 2: Student Registration + Re-Apply + Live Status + Dimmed/Active Login Button -->
-      <form id="studentRegisterForm" style="display: none;">
-        <div class="form-group" style="margin-bottom: 12px;">
-          <label for="regNameInput">氏名 (Full Name)</label>
-          <input type="text" id="regNameInput" class="form-control" placeholder="例: 山田 太郎" required>
-        </div>
-        <div class="form-group" style="margin-bottom: 12px;">
-          <label for="regStudentIdInput">学籍番号 (Student ID)</label>
-          <input type="text" id="regStudentIdInput" class="form-control" placeholder="例: 2027001" required>
-        </div>
-        <div class="form-group" style="margin-bottom: 12px;">
-          <label for="regEmailInput">メールアドレス (Email)</label>
-          <input type="email" id="regEmailInput" class="form-control" placeholder="メールアドレスを入力" required>
-        </div>
-        <div class="form-group" style="margin-bottom: 10px;">
-          <label for="regPasswordInput">パスワード (6文字以上)</label>
-          <input type="password" id="regPasswordInput" class="form-control" minlength="6" placeholder="6文字以上のパスワード" required>
-        </div>
-        <p id="regError" class="error-msg"></p>
-        <div style="margin-top: 14px; text-align: right;">
-          <button type="submit" id="regSubmitBtn" class="primary-btn">登録申請する</button>
-        </div>
+        <!-- Double-Verified Password Recovery Form (Email + 8-Digit Code -> Official Reset Link) -->
+        <form id="studentRecoverForm" style="display: none;">
+          <p style="font-size: 0.88rem; color: #334155; margin-bottom: 12px; font-weight: bold;">
+            🔑 パスワード再設定（本人確認）
+          </p>
+          <p style="font-size: 0.82rem; color: #64748b; margin-bottom: 12px;">
+            登録したメールアドレスと、使用した8桁認証コードの両方を入力してください。一致した場合、メールに再設定リンクを送信します。
+          </p>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="recoverEmailInput">登録メールアドレス (Email)</label>
+            <input type="email" id="recoverEmailInput" class="form-control" placeholder="登録したメールアドレス" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 10px;">
+            <label for="recoverCodeInput">あなたの8桁認証コード (8-Digit Code)</label>
+            <input type="text" id="recoverCodeInput" class="form-control code-field-input" maxlength="8" placeholder="例: AP1111BA" required>
+          </div>
+          <p id="recoverErrorMsg" class="error-msg"></p>
+          <p id="recoverSuccessMsg" class="success-toast"></p>
+          <div style="margin-top: 16px; display: flex; justify-content: space-between; gap: 8px;">
+            <button type="button" id="backToLoginBtn" class="back-login-btn">← 戻る</button>
+            <button type="submit" id="recoverSubmitBtn" class="primary-btn">再設定メールを送信</button>
+          </div>
+        </form>
+      </div>
 
-        <div id="approvalStatusBox" class="approval-status-box waiting">
-          ⏳ 管理者の承認待ちです。管理者が承認すると下のログインボタンが有効になります。
-        </div>
-        <button type="button" id="proceedToLoginBtn" class="proceed-login-btn" disabled>
-          🔒 ログインする（管理者承認待ち）
-        </button>
-      </form>
+      <!-- Tab 2: 2-Step Student Registration -->
+      <div id="registerSection" style="display: none;">
+        <!-- Step 1: Year + Name + Email + 8-Digit Code ONLY -->
+        <form id="studentRegisterStep1Form">
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="regYearInput">参加年度 (Year)</label>
+            <select id="regYearInput" class="form-control" required>
+              <option value="2027">2027年度</option>
+              <option value="2028">2028年度</option>
+              <option value="2029">2029年度</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="regNameInput">氏名 (Full Name)</label>
+            <input type="text" id="regNameInput" class="form-control" placeholder="例: 山田 太郎" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="regEmailInput">メールアドレス (Email)</label>
+            <input type="email" id="regEmailInput" class="form-control" placeholder="メールアドレスを入力" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 10px;">
+            <label for="regInviteCodeInput">8桁認証コード (8-Digit Code)</label>
+            <input type="text" id="regInviteCodeInput" class="form-control code-field-input" maxlength="8" placeholder="例: AP1111BA" required>
+          </div>
+          <p id="regStep1Error" class="error-msg"></p>
+          <div style="margin-top: 18px; text-align: right;">
+            <button type="submit" id="regStep1SubmitBtn" class="primary-btn">登録する（次へ）</button>
+          </div>
+        </form>
+
+        <!-- Step 2: Shown AFTER Step 1 succeeds -> Set New Password -->
+        <form id="studentRegisterStep2Form" style="display: none;">
+          <p class="success-toast" style="display: block; margin-top: 0; margin-bottom: 14px;">
+            ✅ <span id="verifiedYearBadge"></span>コード認証完了！<br>次回ログイン用の新しいパスワードを設定してください。
+          </p>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="regNewPasswordInput">新しいパスワード (6文字以上)</label>
+            <input type="password" id="regNewPasswordInput" class="form-control" minlength="6" placeholder="新しいパスワードを入力" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 10px;">
+            <label for="regConfirmPasswordInput">パスワード確認 (再入力)</label>
+            <input type="password" id="regConfirmPasswordInput" class="form-control" minlength="6" placeholder="もう一度パスワードを入力" required>
+          </div>
+          <p id="regStep2Error" class="error-msg"></p>
+          <div style="margin-top: 18px; text-align: right;">
+            <button type="submit" id="regStep2SubmitBtn" class="primary-btn">パスワードを設定して完了</button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -522,9 +716,9 @@
   </footer>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, getDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, getDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAJb5BYGEu64j-_u1W5tv3ysABedYsbGaM",
@@ -537,8 +731,7 @@
     };
 
     const ADMIN_EMAIL = "admin@school.jp";
-    const MAX_ALLOWED_YEAR = 2027;
-    const ALL_DROPDOWN_YEARS = ["2024", "2025", "2026", "2027", "2028"];
+    const ALL_DROPDOWN_YEARS = ["2024", "2025", "2026", "2027", "2028", "2029"];
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -567,17 +760,22 @@
 
     let hiddenStaticIds = JSON.parse(localStorage.getItem('hidden_static_reviews') || '[]');
     let reviewData = {};
-    let pendingStudents = [];
     let approvedStudents = [];
+    let inviteCodesList = [];
+    let activeCodeFilterYear = "ALL";
+    let activeStudentFilterYear = "ALL";
+    let selectedCodeIds = new Set();
+    let selectedStudentUids = new Set();
+
+    let pendingRegDetails = { year: "2027", name: "", email: "", code: "" };
     let currentUser = null;
+    let currentStudentProfile = null;
     let isAdmin = false;
     let isApprovedStudent = false;
-    let isRegistering = false;
     let selectedAvatar = "🧑‍🎓";
     let unsubscribeReviews = null;
     let unsubscribeStudents = null;
-    let unsubscribePendingRegWatch = null;
-    let registeredEmailCache = "";
+    let unsubscribeCodes = null;
 
     // UI Elements
     const yearSelect = document.getElementById('review-year-select');
@@ -590,29 +788,55 @@
     const openFormBtn = document.getElementById('openFormBtn');
 
     const adminApprovalPanel = document.getElementById('adminApprovalPanel');
-    const pendingStudentsContainer = document.getElementById('pendingStudentsContainer');
-    const pendingStudentCount = document.getElementById('pendingStudentCount');
+    const codeTargetYearSelect = document.getElementById('codeTargetYearSelect');
+    const codeCountInput = document.getElementById('codeCountInput');
+    const generateCodesBtn = document.getElementById('generateCodesBtn');
+    const copyUnusedCodesBtn = document.getElementById('copyUnusedCodesBtn');
+    const codeToastMsg = document.getElementById('codeToastMsg');
+    const inviteCodesGrid = document.getElementById('inviteCodesGrid');
     const approvedStudentsContainer = document.getElementById('approvedStudentsContainer');
     const approvedStudentCount = document.getElementById('approvedStudentCount');
 
+    // Bulk Selection Elements
+    const selectAllCodesCheckbox = document.getElementById('selectAllCodesCheckbox');
+    const selectedCodesCount = document.getElementById('selectedCodesCount');
+    const deleteSelectedCodesBtn = document.getElementById('deleteSelectedCodesBtn');
+    const deleteUsedCodesBtn = document.getElementById('deleteUsedCodesBtn');
+
+    const selectAllStudentsCheckbox = document.getElementById('selectAllStudentsCheckbox');
+    const selectedStudentsCount = document.getElementById('selectedStudentsCount');
+    const deleteSelectedStudentsBtn = document.getElementById('deleteSelectedStudentsBtn');
+
     const reviewPortalBox = document.getElementById('reviewPortalBox');
     const closeFormBtn = document.getElementById('closeFormBtn');
+    const reviewYearInput = document.getElementById('reviewYearInput');
 
+    // Student Modal Elements
     const studentAuthModal = document.getElementById('studentAuthModal');
     const tabLoginBtn = document.getElementById('tabLoginBtn');
     const tabRegisterBtn = document.getElementById('tabRegisterBtn');
+    const loginSection = document.getElementById('loginSection');
     const studentLoginForm = document.getElementById('studentLoginForm');
-    const studentRegisterForm = document.getElementById('studentRegisterForm');
     const studentLoginError = document.getElementById('studentLoginError');
-    const regError = document.getElementById('regError');
+    const showForgotPasswordBtn = document.getElementById('showForgotPasswordBtn');
+    const studentRecoverForm = document.getElementById('studentRecoverForm');
+    const backToLoginBtn = document.getElementById('backToLoginBtn');
+    const recoverErrorMsg = document.getElementById('recoverErrorMsg');
+    const recoverSuccessMsg = document.getElementById('recoverSuccessMsg');
 
-    const approvalStatusBox = document.getElementById('approvalStatusBox');
-    const proceedToLoginBtn = document.getElementById('proceedToLoginBtn');
+    const registerSection = document.getElementById('registerSection');
+    const studentRegisterStep1Form = document.getElementById('studentRegisterStep1Form');
+    const studentRegisterStep2Form = document.getElementById('studentRegisterStep2Form');
+    const verifiedYearBadge = document.getElementById('verifiedYearBadge');
+    const regStep1Error = document.getElementById('regStep1Error');
+    const regStep2Error = document.getElementById('regStep2Error');
 
+    // Admin Modal Elements
     const adminAuthModal = document.getElementById('adminAuthModal');
     const adminLoginForm = document.getElementById('adminLoginForm');
     const adminLoginError = document.getElementById('adminLoginError');
 
+    // Review Form Elements
     const reviewSubmitForm = document.getElementById('reviewSubmitForm');
     const yearErrorMsg = document.getElementById('yearErrorMsg');
     const saveSuccessMsg = document.getElementById('saveSuccessMsg');
@@ -624,8 +848,191 @@
     const reviewTitleInput = document.getElementById('reviewTitleInput');
     const reviewLinkInput = document.getElementById('reviewLinkInput');
 
+    function showAdminToast(message) {
+      codeToastMsg.textContent = message;
+      codeToastMsg.style.display = "block";
+      setTimeout(() => { codeToastMsg.style.display = "none"; }, 3500);
+    }
+
+    // Generate 8-character code format: 2 Letters + 4 Digits + 2 Letters (e.g. "AP1111BA")
+    function createRandom8DigitCode() {
+      const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+      const digits = "0123456789";
+      const randChar = (str) => str[Math.floor(Math.random() * str.length)];
+      return (
+        randChar(letters) + randChar(letters) +
+        randChar(digits) + randChar(digits) + randChar(digits) + randChar(digits) +
+        randChar(letters) + randChar(letters)
+      );
+    }
+
+    // Admin: Batch Generate N 8-digit Codes for Selected Year
+    generateCodesBtn.addEventListener('click', async () => {
+      if (!isAdmin) return;
+      const targetYear = codeTargetYearSelect.value;
+      const count = Math.min(Math.max(parseInt(codeCountInput.value, 10) || 20, 1), 100);
+      generateCodesBtn.disabled = true;
+      generateCodesBtn.textContent = "生成中...";
+
+      try {
+        const existingSet = new Set(inviteCodesList.map(c => c.code));
+        const generated = [];
+        while (generated.length < count) {
+          const candidate = createRandom8DigitCode();
+          if (!existingSet.has(candidate)) {
+            existingSet.add(candidate);
+            generated.push(candidate);
+          }
+        }
+
+        await Promise.all(
+          generated.map(code =>
+            setDoc(doc(db, "inviteCodes", code), {
+              code: code,
+              targetYear: targetYear,
+              used: false,
+              usedByName: "",
+              usedByEmail: "",
+              usedByUid: "",
+              createdAt: Date.now()
+            })
+          )
+        );
+
+        activeCodeFilterYear = targetYear;
+        selectedCodeIds.clear();
+        document.querySelectorAll('.filter-pill').forEach(p => {
+          p.classList.toggle('active', p.dataset.filterYear === targetYear);
+        });
+        renderInviteCodesGrid();
+        showAdminToast(`✅ ${targetYear}年度用の8桁コードを ${count}個 発行しました！`);
+      } catch (err) {
+        alert("コード生成エラー: " + (err.message || err.code));
+      } finally {
+        generateCodesBtn.disabled = false;
+        generateCodesBtn.textContent = "＋ 一括生成";
+      }
+    });
+
+    // Admin: Filter code list by year
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeCodeFilterYear = pill.dataset.filterYear;
+        selectedCodeIds.clear();
+        renderInviteCodesGrid();
+      });
+    });
+
+    // Admin: Select All / Unselect All visible codes
+    selectAllCodesCheckbox.addEventListener('change', () => {
+      const visibleCodes = getFilteredCodes();
+      if (selectAllCodesCheckbox.checked) {
+        visibleCodes.forEach(c => selectedCodeIds.add(c.code));
+      } else {
+        visibleCodes.forEach(c => selectedCodeIds.delete(c.code));
+      }
+      renderInviteCodesGrid();
+    });
+
+    // Admin: Delete Selected Codes (Bulk Delete)
+    deleteSelectedCodesBtn.addEventListener('click', async () => {
+      if (!isAdmin || selectedCodeIds.size === 0) return;
+      const targets = Array.from(selectedCodeIds);
+      if (!confirm(`選択した ${targets.length}個のコードを完全に削除しますか？`)) return;
+
+      deleteSelectedCodesBtn.disabled = true;
+      deleteSelectedCodesBtn.textContent = "削除中...";
+      try {
+        await Promise.all(targets.map(code => deleteDoc(doc(db, "inviteCodes", code))));
+        selectedCodeIds.clear();
+        showAdminToast(`🗑️ ${targets.length}個のコードを削除しました。`);
+      } finally {
+        deleteSelectedCodesBtn.textContent = "🗑️ 選択したコードを削除";
+      }
+    });
+
+    // Admin: Delete All Used Codes
+    deleteUsedCodesBtn.addEventListener('click', async () => {
+      if (!isAdmin) return;
+      const usedTargets = getFilteredCodes().filter(c => c.used === true);
+      if (usedTargets.length === 0) {
+        alert("削除できる使用済みコードがありません。");
+        return;
+      }
+      if (!confirm(`表示中の使用済みコード ${usedTargets.length}個をすべて削除しますか？`)) return;
+
+      deleteUsedCodesBtn.disabled = true;
+      try {
+        await Promise.all(usedTargets.map(c => deleteDoc(doc(db, "inviteCodes", c.code))));
+        usedTargets.forEach(c => selectedCodeIds.delete(c.code));
+        showAdminToast(`🧹 使用済みコード ${usedTargets.length}個を一括削除しました。`);
+      } finally {
+        deleteUsedCodesBtn.disabled = false;
+      }
+    });
+
+    // Admin: Copy currently filtered unused codes to clipboard
+    copyUnusedCodesBtn.addEventListener('click', async () => {
+      const filtered = getFilteredCodes().filter(c => !c.used);
+      if (filtered.length === 0) {
+        alert("コピーできる未使用コードがありません。");
+        return;
+      }
+      const text = filtered.map(c => `[${c.targetYear || "2027"}年度] ${c.code}`).join("\n");
+      await navigator.clipboard.writeText(text);
+      showAdminToast(`📋 未使用コード ${filtered.length}個をクリップボードにコピーしました！`);
+    });
+
+    // Admin: Filter students by year
+    document.querySelectorAll('.student-filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.student-filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeStudentFilterYear = pill.dataset.studentYear;
+        selectedStudentUids.clear();
+        renderStudentsPanel();
+      });
+    });
+
+    // Admin: Select All / Unselect All visible students
+    selectAllStudentsCheckbox.addEventListener('change', () => {
+      const visibleStudents = getFilteredStudents();
+      if (selectAllStudentsCheckbox.checked) {
+        visibleStudents.forEach(st => selectedStudentUids.add(st.uid));
+      } else {
+        visibleStudents.forEach(st => selectedStudentUids.delete(st.uid));
+      }
+      renderStudentsPanel();
+    });
+
+    // Admin: Bulk Delete Selected Students + Their Used Invite Codes
+    deleteSelectedStudentsBtn.addEventListener('click', async () => {
+      if (!isAdmin || selectedStudentUids.size === 0) return;
+      const targets = approvedStudents.filter(st => selectedStudentUids.has(st.uid));
+      if (!confirm(`選択した ${targets.length}名の学生（卒業生）と使用済みコードをすべて削除しますか？\n※削除するとこれらの学生はログインできなくなります。`)) return;
+
+      deleteSelectedStudentsBtn.disabled = true;
+      deleteSelectedStudentsBtn.textContent = "削除中...";
+      try {
+        const tasks = [];
+        targets.forEach(st => {
+          tasks.push(deleteDoc(doc(db, "students", st.uid)));
+          if (st.inviteCode) {
+            tasks.push(deleteDoc(doc(db, "inviteCodes", st.inviteCode)));
+          }
+        });
+        await Promise.all(tasks);
+        selectedStudentUids.clear();
+        showAdminToast(`🗑️ ${targets.length}名の学生と関連コードを削除しました。`);
+      } finally {
+        deleteSelectedStudentsBtn.textContent = "🗑️ 選択した学生を削除（コードも削除）";
+      }
+    });
+
     function buildFilteredBaseData() {
-      const result = { "2024": [], "2025": [], "2026": [], "2027": [], "2028": [] };
+      const result = { "2024": [], "2025": [], "2026": [], "2027": [], "2028": [], "2029": [] };
       for (const [yr, items] of Object.entries(baseReviewData)) {
         result[yr] = items.filter(item => !hiddenStaticIds.includes(item.staticId));
       }
@@ -659,42 +1066,17 @@
       });
     }
 
-    // Watch a student UID in real time for approval status updates
-    function watchStudentApproval(uid, waitingMessage) {
-      approvalStatusBox.className = "approval-status-box waiting";
-      approvalStatusBox.textContent = waitingMessage;
-      approvalStatusBox.style.display = "block";
-
-      proceedToLoginBtn.disabled = true;
-      proceedToLoginBtn.textContent = "🔒 ログインする（管理者承認待ち）";
-      document.getElementById('regSubmitBtn').disabled = true;
-      document.getElementById('regSubmitBtn').textContent = "申請済み";
-
-      if (unsubscribePendingRegWatch) unsubscribePendingRegWatch();
-      unsubscribePendingRegWatch = onSnapshot(doc(db, "students", uid), (snap) => {
-        if (!snap.exists()) {
-          approvalStatusBox.className = "approval-status-box rejected";
-          approvalStatusBox.textContent = "❌ 申請が却下または削除されました。再度「登録申請する」から申請できます。";
-          proceedToLoginBtn.disabled = true;
-          proceedToLoginBtn.textContent = "🔒 ログイン不可";
-          document.getElementById('regSubmitBtn').disabled = false;
-          document.getElementById('regSubmitBtn').textContent = "登録申請する";
-          return;
-        }
-
-        if (snap.data().approved === true) {
-          approvalStatusBox.className = "approval-status-box approved";
-          approvalStatusBox.textContent = "✅ 承認完了！ログイン可能になりました。下のボタンを押してログインしてください。";
-          proceedToLoginBtn.disabled = false;
-          proceedToLoginBtn.textContent = "🔓 ログインする（承認済み）";
-        }
-      });
-    }
-
-    // Modals
+    // Student Modal Controls
     topStudentLoginBtn.addEventListener('click', () => {
       studentLoginError.style.display = "none";
-      regError.style.display = "none";
+      recoverErrorMsg.style.display = "none";
+      recoverSuccessMsg.style.display = "none";
+      regStep1Error.style.display = "none";
+      regStep2Error.style.display = "none";
+      studentLoginForm.style.display = "block";
+      studentRecoverForm.style.display = "none";
+      studentRegisterStep1Form.style.display = "block";
+      studentRegisterStep2Form.style.display = "none";
       studentAuthModal.style.display = "flex";
     });
     window.closeStudentModal = () => { studentAuthModal.style.display = "none"; };
@@ -705,114 +1087,242 @@
     });
     window.closeAdminModal = () => { adminAuthModal.style.display = "none"; };
 
-    function switchToLoginTab(prefillEmail = "") {
+    tabLoginBtn.addEventListener('click', () => {
       tabLoginBtn.classList.add('active');
       tabRegisterBtn.classList.remove('active');
+      loginSection.style.display = "block";
+      registerSection.style.display = "none";
       studentLoginForm.style.display = "block";
-      studentRegisterForm.style.display = "none";
+      studentRecoverForm.style.display = "none";
       studentLoginError.style.display = "none";
-      if (prefillEmail) {
-        document.getElementById('studentEmailInput').value = prefillEmail;
-        document.getElementById('studentPasswordInput').focus();
-      }
-    }
+    });
 
-    tabLoginBtn.addEventListener('click', () => switchToLoginTab());
     tabRegisterBtn.addEventListener('click', () => {
       tabRegisterBtn.classList.add('active');
       tabLoginBtn.classList.remove('active');
-      studentRegisterForm.style.display = "block";
+      registerSection.style.display = "block";
+      loginSection.style.display = "none";
+      studentRegisterStep1Form.style.display = "block";
+      studentRegisterStep2Form.style.display = "none";
+      regStep1Error.style.display = "none";
+      regStep2Error.style.display = "none";
+    });
+
+    // Switch to Forgot Password Recovery View
+    showForgotPasswordBtn.addEventListener('click', () => {
       studentLoginForm.style.display = "none";
+      studentRecoverForm.style.display = "block";
+      recoverErrorMsg.style.display = "none";
+      recoverSuccessMsg.style.display = "none";
+      const prefill = document.getElementById('studentEmailInput').value.trim();
+      if (prefill) document.getElementById('recoverEmailInput').value = prefill;
     });
 
-    proceedToLoginBtn.addEventListener('click', () => {
-      if (proceedToLoginBtn.disabled) return;
-      switchToLoginTab(registeredEmailCache);
+    backToLoginBtn.addEventListener('click', () => {
+      studentRecoverForm.style.display = "none";
+      studentLoginForm.style.display = "block";
+      studentLoginError.style.display = "none";
     });
 
-    // Student Registration & Re-Apply Submit
-    studentRegisterForm.addEventListener('submit', async (e) => {
+    // Double-Verified Password Recovery (Checks Email + 8-Digit Code match before sending reset email)
+    studentRecoverForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = document.getElementById('regNameInput').value.trim();
-      const studentId = document.getElementById('regStudentIdInput').value.trim();
-      const email = document.getElementById('regEmailInput').value.trim();
-      const password = document.getElementById('regPasswordInput').value.trim();
-      const btn = document.getElementById('regSubmitBtn');
+      const email = document.getElementById('recoverEmailInput').value.trim();
+      const code = document.getElementById('recoverCodeInput').value.trim().toUpperCase();
+      const btn = document.getElementById('recoverSubmitBtn');
+
+      recoverErrorMsg.style.display = "none";
+      recoverSuccessMsg.style.display = "none";
+
+      if (code.length !== 8) {
+        recoverErrorMsg.textContent = "※8桁認証コードを正しく入力してください。";
+        recoverErrorMsg.style.display = "block";
+        return;
+      }
 
       btn.disabled = true;
-      btn.textContent = "申請中...";
-      regError.style.display = "none";
-      isRegistering = true;
+      btn.textContent = "確認・送信中...";
 
       try {
-        // Case 1: Brand new student registration
-        const cred = await createUserWithEmailAndPassword(auth, email, password);
-        const uid = cred.user.uid;
-        registeredEmailCache = email;
-
-        await setDoc(doc(db, "students", uid), {
-          uid: uid,
-          name: name,
-          studentId: studentId,
-          email: email,
-          approved: false,
-          createdAt: Date.now()
-        });
-
-        await signOut(auth);
-        isRegistering = false;
-        watchStudentApproval(uid, "⏳ 管理者の承認待ちです。管理者が承認すると下のログインボタンが有効になります。");
-      } catch (err) {
-        // Case 2: Deleted student re-applying with their previous email & password
-        if (err.code === "auth/email-already-in-use") {
-          try {
-            const existingCred = await signInWithEmailAndPassword(auth, email, password);
-            const uid = existingCred.user.uid;
-            const existingSnap = await getDoc(doc(db, "students", uid));
-
-            if (existingSnap.exists()) {
-              await signOut(auth);
-              isRegistering = false;
-              regError.textContent = existingSnap.data().approved
-                ? "※このメールアドレスは既に承認済みです。「学生ログイン」からログインしてください。"
-                : "⏳ このメールアドレスは既に申請済みで、管理者の承認待ちです。";
-              regError.style.display = "block";
-              btn.disabled = false;
-              btn.textContent = "登録申請する";
-              return;
-            }
-
-            // Re-create student record in Firestore as pending approval
-            await setDoc(doc(db, "students", uid), {
-              uid: uid,
-              name: name,
-              studentId: studentId,
-              email: email,
-              approved: false,
-              createdAt: Date.now()
-            });
-            await signOut(auth);
-            isRegistering = false;
-
-            registeredEmailCache = email;
-            watchStudentApproval(uid, "⏳ 再申請を受け付けました。管理者が承認すると下のログインボタンが有効になります。");
-            return;
-          } catch (reApplyErr) {
-            isRegistering = false;
-            regError.textContent = "※このメールは既に登録されています。再申請する場合は登録時の正しいパスワードを入力してください。";
-            regError.style.display = "block";
-          }
-        } else {
-          isRegistering = false;
-          regError.textContent = `※登録エラー (${err.code})：入力内容またはFirestoreルールを確認してください。`;
-          regError.style.display = "block";
+        const codeSnap = await getDoc(doc(db, "inviteCodes", code));
+        if (!codeSnap.exists() || codeSnap.data().used !== true) {
+          recoverErrorMsg.textContent = "❌ この8桁コードは登録されていません。";
+          recoverErrorMsg.style.display = "block";
+          return;
         }
+
+        const codeData = codeSnap.data();
+        const studentSnap = codeData.usedByUid ? await getDoc(doc(db, "students", codeData.usedByUid)) : null;
+
+        if (!studentSnap || !studentSnap.exists()) {
+          recoverErrorMsg.textContent = "❌ この学生アカウントは存在しないか、管理者によって削除されています。";
+          recoverErrorMsg.style.display = "block";
+          return;
+        }
+
+        const registeredEmail = String(studentSnap.data().email || "").toLowerCase();
+        if (registeredEmail !== email.toLowerCase()) {
+          recoverErrorMsg.textContent = "❌ メールアドレスと8桁認証コードが一致しません。";
+          recoverErrorMsg.style.display = "block";
+          return;
+        }
+
+        // Verified! Send official Firebase Password Reset Email to student's inbox
+        await sendPasswordResetEmail(auth, email);
+        recoverSuccessMsg.textContent = `✅ [${email}] にパスワード再設定メールを送信しました！メール内のリンクから新しいパスワードを設定してください。`;
+        recoverSuccessMsg.style.display = "block";
+        studentRecoverForm.reset();
+      } catch (err) {
+        recoverErrorMsg.textContent = `※送信エラー (${err.code || err.message})：しばらくしてから再度お試しください。`;
+        recoverErrorMsg.style.display = "block";
+      } finally {
         btn.disabled = false;
-        btn.textContent = "登録申請する";
+        btn.textContent = "再設定メールを送信";
       }
     });
 
-    // Student Login Submit
+    // Registration Step 1: Verify Year + Name + Email + 8-Digit Code
+    studentRegisterStep1Form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const selectedYear = document.getElementById('regYearInput').value;
+      const name = document.getElementById('regNameInput').value.trim();
+      const email = document.getElementById('regEmailInput').value.trim();
+      const code = document.getElementById('regInviteCodeInput').value.trim().toUpperCase();
+      const btn = document.getElementById('regStep1SubmitBtn');
+
+      regStep1Error.style.display = "none";
+
+      if (code.length !== 8) {
+        regStep1Error.textContent = "※8桁の認証コードを入力してください。";
+        regStep1Error.style.display = "block";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "確認中...";
+
+      try {
+        const codeSnap = await getDoc(doc(db, "inviteCodes", code));
+        if (!codeSnap.exists()) {
+          regStep1Error.textContent = "❌ 無効な8桁コードです。正しいコードを入力してください。";
+          regStep1Error.style.display = "block";
+          return;
+        }
+
+        const codeData = codeSnap.data();
+        if (codeData.used === true) {
+          regStep1Error.textContent = "⚠️ この8桁コードは既に使用済みです（1人1回限り）。";
+          regStep1Error.style.display = "block";
+          return;
+        }
+
+        const codeYear = String(codeData.targetYear || "2027");
+        if (codeYear !== selectedYear) {
+          regStep1Error.textContent = `❌ このコードは【${codeYear}年度】専用です。${selectedYear}年度には使用できません。`;
+          regStep1Error.style.display = "block";
+          return;
+        }
+
+        pendingRegDetails = { year: selectedYear, name, email, code };
+        verifiedYearBadge.textContent = `${selectedYear}年度`;
+        studentRegisterStep1Form.style.display = "none";
+        studentRegisterStep2Form.style.display = "block";
+        document.getElementById('regNewPasswordInput').focus();
+      } catch (err) {
+        regStep1Error.textContent = `※コード確認エラー: ${err.code || err.message}`;
+        regStep1Error.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "登録する（次へ）";
+      }
+    });
+
+    // Registration Step 2: Set New Password -> Save Student Name & Email on Invite Code -> Complete Login
+    studentRegisterStep2Form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const newPassword = document.getElementById('regNewPasswordInput').value.trim();
+      const confirmPassword = document.getElementById('regConfirmPasswordInput').value.trim();
+      const btn = document.getElementById('regStep2SubmitBtn');
+
+      regStep2Error.style.display = "none";
+
+      if (newPassword !== confirmPassword) {
+        regStep2Error.textContent = "※確認用パスワードが一致しません。";
+        regStep2Error.style.display = "block";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "設定中...";
+
+      try {
+        const { year, name, email, code } = pendingRegDetails;
+
+        const latestCodeSnap = await getDoc(doc(db, "inviteCodes", code));
+        if (!latestCodeSnap.exists() || latestCodeSnap.data().used === true) {
+          regStep2Error.textContent = "⚠️ この8桁コードは既に使用されています。";
+          regStep2Error.style.display = "block";
+          return;
+        }
+
+        let uid;
+        try {
+          const cred = await createUserWithEmailAndPassword(auth, email, newPassword);
+          uid = cred.user.uid;
+        } catch (authErr) {
+          if (authErr.code === "auth/email-already-in-use") {
+            const existingCred = await signInWithEmailAndPassword(auth, email, newPassword);
+            uid = existingCred.user.uid;
+            const existingStudent = await getDoc(doc(db, "students", uid));
+            if (existingStudent.exists()) {
+              await signOut(auth);
+              regStep2Error.textContent = "※このメールアドレスは既に登録済みです。「学生ログイン」からログインしてください。";
+              regStep2Error.style.display = "block";
+              return;
+            }
+          } else {
+            throw authErr;
+          }
+        }
+
+        // Save student's Name & Email right on the 8-digit code so Admin sees who owns each code!
+        await updateDoc(doc(db, "inviteCodes", code), {
+          used: true,
+          usedByName: name,
+          usedByEmail: email,
+          usedByUid: uid,
+          usedAt: Date.now()
+        });
+
+        await setDoc(doc(db, "students", uid), {
+          uid: uid,
+          year: year,
+          name: name,
+          email: email,
+          inviteCode: code,
+          approved: true,
+          createdAt: Date.now()
+        });
+
+        studentRegisterStep1Form.reset();
+        studentRegisterStep2Form.reset();
+        pendingRegDetails = { year: "2027", name: "", email: "", code: "" };
+        closeStudentModal();
+        openFormBox();
+      } catch (err) {
+        if (err.code === "permission-denied") {
+          regStep2Error.textContent = "※Firestoreのルールエラーです。Firebase ConsoleのRulesを更新してPublishしてください。";
+        } else {
+          regStep2Error.textContent = `※登録エラー (${err.code || err.message})`;
+        }
+        regStep2Error.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "パスワードを設定して完了";
+      }
+    });
+
+    // Student Login: Email + New Password
     studentLoginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = document.getElementById('studentEmailInput').value.trim();
@@ -820,23 +1330,16 @@
       const btn = document.getElementById('studentLoginSubmitBtn');
 
       btn.disabled = true;
-      btn.textContent = "確認中...";
+      btn.textContent = "ログイン中...";
       studentLoginError.style.display = "none";
 
       try {
         const cred = await signInWithEmailAndPassword(auth, email, password);
         const studentSnap = await getDoc(doc(db, "students", cred.user.uid));
 
-        if (!studentSnap.exists()) {
+        if (!studentSnap.exists() || studentSnap.data().approved !== true) {
           await signOut(auth);
-          studentLoginError.textContent = "※この学生アカウントは管理者によって削除されています。「学生新規登録」タブから再申請してください。";
-          studentLoginError.style.display = "block";
-          return;
-        }
-
-        if (studentSnap.data().approved !== true) {
-          await signOut(auth);
-          studentLoginError.textContent = "⏳ まだ管理者の承認が完了していません。承認後にログインしてください。";
+          studentLoginError.textContent = "※この学生アカウントは管理者によって削除されています。";
           studentLoginError.style.display = "block";
           return;
         }
@@ -889,16 +1392,13 @@
 
     // Monitor Auth State
     onAuthStateChanged(auth, async (user) => {
-      if (isRegistering) return;
-
       currentUser = user;
+      currentStudentProfile = null;
       isAdmin = !!(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
       isApprovedStudent = false;
 
-      if (unsubscribeStudents) {
-        unsubscribeStudents();
-        unsubscribeStudents = null;
-      }
+      if (unsubscribeStudents) { unsubscribeStudents(); unsubscribeStudents = null; }
+      if (unsubscribeCodes) { unsubscribeCodes(); unsubscribeCodes = null; }
 
       if (currentUser) {
         if (isAdmin) {
@@ -911,25 +1411,32 @@
           topLogoutBtn.style.display = "inline-block";
           openFormBtn.style.display = "inline-block";
           adminApprovalPanel.style.display = "block";
-          subscribeToAllStudents();
+          reviewYearInput.disabled = false;
+          subscribeToAdminData();
         } else {
           unsubscribeStudents = onSnapshot(doc(db, "students", currentUser.uid), async (snap) => {
-            if (!snap.exists() || snap.data().approved !== true) {
+            if (!snap.exists()) return;
+            if (snap.data().approved !== true) {
               await signOut(auth);
               return;
             }
             isApprovedStudent = true;
-            const stData = snap.data();
+            currentStudentProfile = snap.data();
+            const stYear = String(currentStudentProfile.year || "2027");
+
             topStudentLoginBtn.style.display = "none";
             topAdminLoginBtn.style.display = "none";
             topUserBadge.style.display = "inline-block";
-            topUserBadge.textContent = `🙎🏻‍♂️ ${stData.name}`;
+            topUserBadge.textContent = `🙎🏻‍♂️ ${currentStudentProfile.name} (${stYear}年度)`;
             topUserBadge.className = "top-user-badge";
             topAddBtn.style.display = "inline-block";
             topLogoutBtn.style.display = "inline-block";
             openFormBtn.style.display = "inline-block";
             adminApprovalPanel.style.display = "none";
-            if (!studentNameInput.value) studentNameInput.value = stData.name;
+
+            if (!studentNameInput.value) studentNameInput.value = currentStudentProfile.name;
+            reviewYearInput.value = stYear;
+            reviewYearInput.disabled = true;
           });
         }
       } else {
@@ -941,83 +1448,177 @@
         openFormBtn.style.display = "none";
         reviewPortalBox.style.display = "none";
         adminApprovalPanel.style.display = "none";
+        reviewYearInput.disabled = false;
       }
 
       subscribeToReviews();
     });
 
-    // Admin: Listen to Both Pending & Approved Students (No orderBy index required)
-    function subscribeToAllStudents() {
-      if (unsubscribeStudents) unsubscribeStudents();
-      unsubscribeStudents = onSnapshot(collection(db, "students"), (snapshot) => {
-        pendingStudents = [];
-        approvedStudents = [];
+    // Admin: Subscribe to 8-Digit Invite Codes + Registered Students
+    function subscribeToAdminData() {
+      unsubscribeCodes = onSnapshot(collection(db, "inviteCodes"), (snapshot) => {
+        inviteCodesList = [];
+        const validIds = new Set();
         snapshot.forEach((docSnap) => {
-          const data = { uid: docSnap.id, ...docSnap.data() };
-          if (data.approved === true) {
-            approvedStudents.push(data);
-          } else {
-            pendingStudents.push(data);
-          }
+          inviteCodesList.push({ code: docSnap.id, ...docSnap.data() });
+          validIds.add(docSnap.id);
         });
-        pendingStudents.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        selectedCodeIds.forEach(id => { if (!validIds.has(id)) selectedCodeIds.delete(id); });
+        // Show used codes with student names clearly, sorted by unused first or newest
+        inviteCodesList.sort((a, b) => Number(b.used) - Number(a.used) || (b.createdAt || 0) - (a.createdAt || 0));
+        renderInviteCodesGrid();
+      });
+
+      unsubscribeStudents = onSnapshot(collection(db, "students"), (snapshot) => {
+        approvedStudents = [];
+        const validUids = new Set();
+        snapshot.forEach((docSnap) => {
+          approvedStudents.push({ uid: docSnap.id, ...docSnap.data() });
+          validUids.add(docSnap.id);
+        });
+        selectedStudentUids.forEach(uid => { if (!validUids.has(uid)) selectedStudentUids.delete(uid); });
         approvedStudents.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-        renderStudentsPanels();
-      }, (err) => {
-        console.error("Students load error:", err);
+        renderStudentsPanel();
+        renderInviteCodesGrid();
       });
     }
 
-    function renderStudentsPanels() {
-      pendingStudentCount.textContent = pendingStudents.length;
-      if (pendingStudents.length === 0) {
-        pendingStudentsContainer.innerHTML = `<p style="color:#64748b; font-size:0.88rem;">現在、承認待ちの学生アカウントはありません。</p>`;
-      } else {
-        pendingStudentsContainer.innerHTML = pendingStudents.map(st => `
-          <div class="pending-item">
-            <div class="pending-info">
-              <div class="pending-meta">
-                <h4>👤 ${escapeHtml(st.name)}（学籍番号: ${escapeHtml(st.studentId)}）</h4>
-                <p>メール: ${escapeHtml(st.email)}</p>
-              </div>
-            </div>
-            <div class="pending-actions">
-              <button type="button" class="btn-approve btn-approve-student" data-uid="${st.uid}">✅ OK（学生承認）</button>
-              <button type="button" class="btn-reject btn-delete-student" data-uid="${st.uid}">🗑️ 却下</button>
-            </div>
-          </div>
-        `).join('');
+    function getFilteredCodes() {
+      return inviteCodesList.filter(item => {
+        if (activeCodeFilterYear === "ALL") return true;
+        return String(item.targetYear || "2027") === activeCodeFilterYear;
+      });
+    }
+
+    function updateCodeBulkToolbar(filteredList) {
+      const visibleSelected = filteredList.filter(c => selectedCodeIds.has(c.code));
+      selectedCodesCount.textContent = visibleSelected.length;
+      deleteSelectedCodesBtn.disabled = visibleSelected.length === 0;
+      selectAllCodesCheckbox.checked = filteredList.length > 0 && visibleSelected.length === filteredList.length;
+      selectAllCodesCheckbox.indeterminate = visibleSelected.length > 0 && visibleSelected.length < filteredList.length;
+    }
+
+    function renderInviteCodesGrid() {
+      const filteredList = getFilteredCodes();
+      updateCodeBulkToolbar(filteredList);
+
+      if (filteredList.length === 0) {
+        inviteCodesGrid.innerHTML = `<p style="color:#64748b; font-size:0.86rem; grid-column:1/-1;">該当年度のコードはまだ発行されていません。</p>`;
+        return;
       }
 
-      approvedStudentCount.textContent = approvedStudents.length;
-      if (approvedStudents.length === 0) {
-        approvedStudentsContainer.innerHTML = `<p style="color:#64748b; font-size:0.88rem;">承認済みの学生はまだいません。</p>`;
-      } else {
-        approvedStudentsContainer.innerHTML = approvedStudents.map(st => `
-          <div class="pending-item approved-student-item">
-            <div class="pending-info">
-              <div class="pending-meta">
-                <h4>🎓 ${escapeHtml(st.name)}（学籍番号: ${escapeHtml(st.studentId)}）</h4>
-                <p>メール: ${escapeHtml(st.email)}</p>
+      // Map student UIDs -> latest name/email in case usedByEmail wasn't stored on older docs
+      const studentMap = new Map(approvedStudents.map(st => [st.uid, st]));
+
+      inviteCodesGrid.innerHTML = filteredList.map(item => {
+        const isChecked = selectedCodeIds.has(item.code);
+        const linkedStudent = item.usedByUid ? studentMap.get(item.usedByUid) : null;
+        const ownerName = item.usedByName || (linkedStudent && linkedStudent.name) || "";
+        const ownerEmail = item.usedByEmail || (linkedStudent && linkedStudent.email) || "";
+
+        const statusHtml = item.used
+          ? `<div class="code-status-tag used">👤 ${escapeHtml(ownerName || '使用済み')}</div>
+             ${ownerEmail ? `<div class="code-user-email">${escapeHtml(ownerEmail)}</div>` : ''}`
+          : `<div class="code-status-tag unused">● 未使用</div>`;
+
+        return `
+          <div class="code-chip ${item.used ? 'used' : 'unused'} ${isChecked ? 'selected-card' : ''}">
+            <div class="code-chip-left">
+              <input type="checkbox" class="bulk-checkbox code-item-checkbox" data-code="${escapeHtml(item.code)}" ${isChecked ? 'checked' : ''}>
+              <div>
+                <span class="code-year-tag">${escapeHtml(item.targetYear || '2027')}年度</span>
+                <div class="code-mono">${escapeHtml(item.code)}</div>
+                ${statusHtml}
               </div>
             </div>
-            <div class="pending-actions">
-              <button type="button" class="btn-reject btn-delete-student" data-uid="${st.uid}">🗑️ 学生を削除</button>
-            </div>
+            <button type="button" class="btn-del-code" data-code="${escapeHtml(item.code)}" title="このコードを削除">✕</button>
           </div>
-        `).join('');
-      }
+        `;
+      }).join('');
 
-      document.querySelectorAll('.btn-approve-student').forEach(btn => {
+      document.querySelectorAll('.code-item-checkbox').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) {
+            selectedCodeIds.add(cb.dataset.code);
+          } else {
+            selectedCodeIds.delete(cb.dataset.code);
+          }
+          renderInviteCodesGrid();
+        });
+      });
+
+      document.querySelectorAll('.btn-del-code').forEach(btn => {
         btn.addEventListener('click', async () => {
-          await updateDoc(doc(db, "students", btn.dataset.uid), { approved: true });
+          if (confirm(`コード [${btn.dataset.code}] を削除しますか？`)) {
+            selectedCodeIds.delete(btn.dataset.code);
+            await deleteDoc(doc(db, "inviteCodes", btn.dataset.code));
+          }
+        });
+      });
+    }
+
+    function getFilteredStudents() {
+      return approvedStudents.filter(st => {
+        if (activeStudentFilterYear === "ALL") return true;
+        return String(st.year || "2027") === activeStudentFilterYear;
+      });
+    }
+
+    function updateStudentBulkToolbar(filteredList) {
+      const visibleSelected = filteredList.filter(st => selectedStudentUids.has(st.uid));
+      selectedStudentsCount.textContent = visibleSelected.length;
+      deleteSelectedStudentsBtn.disabled = visibleSelected.length === 0;
+      selectAllStudentsCheckbox.checked = filteredList.length > 0 && visibleSelected.length === filteredList.length;
+      selectAllStudentsCheckbox.indeterminate = visibleSelected.length > 0 && visibleSelected.length < filteredList.length;
+    }
+
+    function renderStudentsPanel() {
+      const filteredStudents = getFilteredStudents();
+      approvedStudentCount.textContent = filteredStudents.length;
+      updateStudentBulkToolbar(filteredStudents);
+
+      if (filteredStudents.length === 0) {
+        approvedStudentsContainer.innerHTML = `<p style="color:#64748b; font-size:0.88rem;">該当年度の登録済み学生はいません。</p>`;
+        return;
+      }
+
+      approvedStudentsContainer.innerHTML = filteredStudents.map(st => {
+        const isChecked = selectedStudentUids.has(st.uid);
+        return `
+          <div class="pending-item ${isChecked ? 'selected-card' : ''}">
+            <div class="pending-info">
+              <input type="checkbox" class="bulk-checkbox student-item-checkbox" data-uid="${escapeHtml(st.uid)}" ${isChecked ? 'checked' : ''}>
+              <div class="pending-meta">
+                <h4>🎓 ${escapeHtml(st.name)}（${escapeHtml(st.year || '2027')}年度）</h4>
+                <p>メール: ${escapeHtml(st.email || '')} / 使用コード: <strong>${escapeHtml(st.inviteCode || '')}</strong></p>
+              </div>
+            </div>
+            <div class="pending-actions">
+              <button type="button" class="btn-reject btn-delete-student" data-uid="${escapeHtml(st.uid)}" data-code="${escapeHtml(st.inviteCode || '')}">🗑️ 削除</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.student-item-checkbox').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) {
+            selectedStudentUids.add(cb.dataset.uid);
+          } else {
+            selectedStudentUids.delete(cb.dataset.uid);
+          }
+          renderStudentsPanel();
         });
       });
 
       document.querySelectorAll('.btn-delete-student').forEach(btn => {
         btn.addEventListener('click', async () => {
-          if (confirm("この学生アカウントを削除しますか？（削除するとログインできなくなり、再登録が必要になります）")) {
+          if (confirm("この学生アカウント（および使用済みコード）を削除しますか？\n※削除するとログインできなくなります。")) {
+            selectedStudentUids.delete(btn.dataset.uid);
             await deleteDoc(doc(db, "students", btn.dataset.uid));
+            if (btn.dataset.code) {
+              await deleteDoc(doc(db, "inviteCodes", btn.dataset.code));
+            }
           }
         });
       });
@@ -1135,6 +1736,12 @@
       if (!isAdmin && !isApprovedStudent) return;
       yearErrorMsg.style.display = "none";
       saveSuccessMsg.style.display = "none";
+      if (isApprovedStudent && currentStudentProfile) {
+        reviewYearInput.value = String(currentStudentProfile.year || "2027");
+        reviewYearInput.disabled = true;
+      } else {
+        reviewYearInput.disabled = false;
+      }
       reviewPortalBox.style.display = "block";
       reviewPortalBox.scrollIntoView({ behavior: "smooth", block: "center" });
     }
@@ -1176,12 +1783,9 @@
       e.preventDefault();
       if (!isAdmin && !isApprovedStudent) return;
 
-      const selectedYear = Number(document.getElementById('reviewYearInput').value);
-      if (selectedYear > MAX_ALLOWED_YEAR) {
-        yearErrorMsg.textContent = `※エラー：${selectedYear}年度はまだ来ていないため登録できません。（現在は${MAX_ALLOWED_YEAR}年度まで登録可能です）`;
-        yearErrorMsg.style.display = "block";
-        return;
-      }
+      const selectedYear = isApprovedStudent && currentStudentProfile
+        ? String(currentStudentProfile.year || "2027")
+        : String(reviewYearInput.value);
 
       const photoInput = document.getElementById('reviewPhotoInput');
       if (!photoInput.files || !photoInput.files[0]) return;
@@ -1193,11 +1797,10 @@
 
       try {
         const compressedPhoto = await compressImageFile(photoInput.files[0], 750, 0.78);
-        const yearStr = String(selectedYear);
         const linkUrl = reviewLinkInput.value.trim();
 
         await addDoc(collection(db, "reviews"), {
-          year: yearStr,
+          year: selectedYear,
           name: studentNameInput.value.trim(),
           title: reviewTitleInput.value.trim(),
           avatar: selectedAvatar,
@@ -1210,15 +1813,18 @@
         });
 
         reviewSubmitForm.reset();
-        document.getElementById('reviewYearInput').value = String(MAX_ALLOWED_YEAR);
+        if (isApprovedStudent && currentStudentProfile) {
+          studentNameInput.value = currentStudentProfile.name;
+          reviewYearInput.value = selectedYear;
+        }
         document.querySelectorAll('.avatar-option').forEach((el, i) => el.classList.toggle('selected', i === 0));
         avatarUploadLabel.classList.remove('selected');
         avatarPreviewImg.style.display = "none";
         selectedAvatar = "🧑‍🎓";
 
-        syncDropdownYears(yearStr);
-        renderReviews(yearStr);
-        saveSuccessMsg.textContent = "✅ 投稿完了！Webサイトに公開されました。";
+        syncDropdownYears(selectedYear);
+        renderReviews(selectedYear);
+        saveSuccessMsg.textContent = `✅ ${selectedYear}年度の感想を公開しました！`;
         saveSuccessMsg.style.display = "block";
       } catch (err) {
         yearErrorMsg.textContent = "※投稿に失敗しました。Firestoreのルールを確認してください。";
